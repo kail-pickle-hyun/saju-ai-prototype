@@ -1,0 +1,1123 @@
+{
+  "source": "lunar_python 1.4.9 (년주·월주: Exact API를 UTC+8 기준 시점으로 호출, 일주: 날짜 기반, 시주: 오서둔 표)",
+  "generatedBy": "scripts/generate_fixtures.py",
+  "note": "23시대 케이스는 야자시설(dayBoundary=jasi) 기준값.",
+  "cases": [
+    {
+      "id": "case-000",
+      "note": "기준일: 병자년 무술월 신사일 갑오시",
+      "calendar": "solar",
+      "year": 1996,
+      "month": 10,
+      "day": 11,
+      "hour": 12,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丙子",
+        "month": "戊戌",
+        "day": "辛巳",
+        "hour": "甲午"
+      }
+    },
+    {
+      "id": "case-001",
+      "note": "세기 경계",
+      "calendar": "solar",
+      "year": 2000,
+      "month": 1,
+      "day": 1,
+      "hour": 9,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己卯",
+        "month": "丙子",
+        "day": "戊午",
+        "hour": "丁巳"
+      }
+    },
+    {
+      "id": "case-002",
+      "note": "입춘 전날(입춘 1984-02-05 00:18)",
+      "calendar": "solar",
+      "year": 1984,
+      "month": 2,
+      "day": 4,
+      "hour": 12,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸亥",
+        "month": "乙丑",
+        "day": "戊辰",
+        "hour": "戊午"
+      }
+    },
+    {
+      "id": "case-003",
+      "note": "입춘 이후",
+      "calendar": "solar",
+      "year": 1984,
+      "month": 2,
+      "day": 5,
+      "hour": 12,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "甲子",
+        "month": "丙寅",
+        "day": "己巳",
+        "hour": "庚午"
+      }
+    },
+    {
+      "id": "case-004",
+      "note": "2024 입춘(17:27) 이전",
+      "calendar": "solar",
+      "year": 2024,
+      "month": 2,
+      "day": 4,
+      "hour": 16,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸卯",
+        "month": "乙丑",
+        "day": "戊戌",
+        "hour": "庚申"
+      }
+    },
+    {
+      "id": "case-005",
+      "note": "2024 입춘 이후",
+      "calendar": "solar",
+      "year": 2024,
+      "month": 2,
+      "day": 4,
+      "hour": 18,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "甲辰",
+        "month": "丙寅",
+        "day": "戊戌",
+        "hour": "辛酉"
+      }
+    },
+    {
+      "id": "case-006",
+      "note": "2025 입춘(23:10) 이전",
+      "calendar": "solar",
+      "year": 2025,
+      "month": 2,
+      "day": 3,
+      "hour": 22,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "甲辰",
+        "month": "丁丑",
+        "day": "癸卯",
+        "hour": "癸亥"
+      }
+    },
+    {
+      "id": "case-007",
+      "note": "2025 입춘 이후 (KST 00:30)",
+      "calendar": "solar",
+      "year": 2025,
+      "month": 2,
+      "day": 4,
+      "hour": 0,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙巳",
+        "month": "戊寅",
+        "day": "甲辰",
+        "hour": "甲子"
+      }
+    },
+    {
+      "id": "case-008",
+      "note": "2026 소한(17:23) 이전 — 자월",
+      "calendar": "solar",
+      "year": 2026,
+      "month": 1,
+      "day": 5,
+      "hour": 17,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙巳",
+        "month": "戊子",
+        "day": "己卯",
+        "hour": "癸酉"
+      }
+    },
+    {
+      "id": "case-009",
+      "note": "2026 소한 이후 — 축월",
+      "calendar": "solar",
+      "year": 2026,
+      "month": 1,
+      "day": 5,
+      "hour": 18,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙巳",
+        "month": "己丑",
+        "day": "己卯",
+        "hour": "癸酉"
+      }
+    },
+    {
+      "id": "case-010",
+      "note": "여름 일반",
+      "calendar": "solar",
+      "year": 1990,
+      "month": 6,
+      "day": 15,
+      "hour": 8,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚午",
+        "month": "壬午",
+        "day": "辛亥",
+        "hour": "壬辰"
+      }
+    },
+    {
+      "id": "case-011",
+      "note": "연말 자시 (야자시설)",
+      "calendar": "solar",
+      "year": 2005,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "gender": "male",
+      "dayBoundary": "jasi",
+      "expected": {
+        "year": "乙酉",
+        "month": "戊子",
+        "day": "庚寅",
+        "hour": "丙子"
+      }
+    },
+    {
+      "id": "case-012",
+      "note": "1960년대",
+      "calendar": "solar",
+      "year": 1960,
+      "month": 3,
+      "day": 1,
+      "hour": 4,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚子",
+        "month": "戊寅",
+        "day": "戊子",
+        "hour": "甲寅"
+      }
+    },
+    {
+      "id": "case-013",
+      "note": "1970년대",
+      "calendar": "solar",
+      "year": 1975,
+      "month": 8,
+      "day": 20,
+      "hour": 14,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙卯",
+        "month": "甲申",
+        "day": "戊戌",
+        "hour": "己未"
+      }
+    },
+    {
+      "id": "case-014",
+      "note": "입동 당일",
+      "calendar": "solar",
+      "year": 2010,
+      "month": 11,
+      "day": 7,
+      "hour": 12,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚寅",
+        "month": "丙戌",
+        "day": "辛酉",
+        "hour": "甲午"
+      }
+    },
+    {
+      "id": "case-015",
+      "note": "동지 무렵",
+      "calendar": "solar",
+      "year": 2020,
+      "month": 12,
+      "day": 21,
+      "hour": 18,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚子",
+        "month": "戊子",
+        "day": "戊戌",
+        "hour": "辛酉"
+      }
+    },
+    {
+      "id": "case-016",
+      "note": "표 시작 근처",
+      "calendar": "solar",
+      "year": 1901,
+      "month": 1,
+      "day": 20,
+      "hour": 6,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚子",
+        "month": "己丑",
+        "day": "戊戌",
+        "hour": "乙卯"
+      }
+    },
+    {
+      "id": "case-017",
+      "note": "표 끝 근처",
+      "calendar": "solar",
+      "year": 2099,
+      "month": 12,
+      "day": 30,
+      "hour": 20,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己未",
+        "month": "丙子",
+        "day": "辛丑",
+        "hour": "戊戌"
+      }
+    },
+    {
+      "id": "case-018",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1947,
+      "month": 10,
+      "day": 10,
+      "hour": 0,
+      "minute": 15,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丁亥",
+        "month": "庚戌",
+        "day": "壬戌",
+        "hour": "庚子"
+      }
+    },
+    {
+      "id": "case-019",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2034,
+      "month": 4,
+      "day": 18,
+      "hour": 7,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "甲寅",
+        "month": "戊辰",
+        "day": "甲辰",
+        "hour": "戊辰"
+      }
+    },
+    {
+      "id": "case-020",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1982,
+      "month": 8,
+      "day": 18,
+      "hour": 1,
+      "minute": 30,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "壬戌",
+        "month": "戊申",
+        "day": "癸酉",
+        "hour": "癸丑"
+      }
+    },
+    {
+      "id": "case-021",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2072,
+      "month": 3,
+      "day": 5,
+      "hour": 2,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "壬辰",
+        "month": "壬寅",
+        "day": "庚辰",
+        "hour": "丁丑"
+      }
+    },
+    {
+      "id": "case-022",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2080,
+      "month": 6,
+      "day": 10,
+      "hour": 21,
+      "minute": 30,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚子",
+        "month": "壬午",
+        "day": "己亥",
+        "hour": "乙亥"
+      }
+    },
+    {
+      "id": "case-023",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2032,
+      "month": 7,
+      "day": 8,
+      "hour": 14,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "壬子",
+        "month": "丁未",
+        "day": "乙卯",
+        "hour": "癸未"
+      }
+    },
+    {
+      "id": "case-024",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2014,
+      "month": 2,
+      "day": 13,
+      "hour": 17,
+      "minute": 15,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "甲午",
+        "month": "丙寅",
+        "day": "乙卯",
+        "hour": "乙酉"
+      }
+    },
+    {
+      "id": "case-025",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2001,
+      "month": 8,
+      "day": 6,
+      "hour": 11,
+      "minute": 15,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "辛巳",
+        "month": "乙未",
+        "day": "辛丑",
+        "hour": "甲午"
+      }
+    },
+    {
+      "id": "case-026",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1976,
+      "month": 8,
+      "day": 16,
+      "hour": 6,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丙辰",
+        "month": "丙申",
+        "day": "庚子",
+        "hour": "己卯"
+      }
+    },
+    {
+      "id": "case-027",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1989,
+      "month": 4,
+      "day": 3,
+      "hour": 3,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己巳",
+        "month": "丁卯",
+        "day": "癸巳",
+        "hour": "甲寅"
+      }
+    },
+    {
+      "id": "case-028",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1973,
+      "month": 7,
+      "day": 12,
+      "hour": 12,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸丑",
+        "month": "己未",
+        "day": "己酉",
+        "hour": "庚午"
+      }
+    },
+    {
+      "id": "case-029",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1976,
+      "month": 5,
+      "day": 15,
+      "hour": 4,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丙辰",
+        "month": "癸巳",
+        "day": "丁卯",
+        "hour": "壬寅"
+      }
+    },
+    {
+      "id": "case-030",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2024,
+      "month": 1,
+      "day": 13,
+      "hour": 6,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸卯",
+        "month": "乙丑",
+        "day": "丙子",
+        "hour": "辛卯"
+      }
+    },
+    {
+      "id": "case-031",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1983,
+      "month": 3,
+      "day": 22,
+      "hour": 12,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸亥",
+        "month": "乙卯",
+        "day": "己酉",
+        "hour": "庚午"
+      }
+    },
+    {
+      "id": "case-032",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1933,
+      "month": 2,
+      "day": 18,
+      "hour": 10,
+      "minute": 15,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸酉",
+        "month": "甲寅",
+        "day": "乙卯",
+        "hour": "辛巳"
+      }
+    },
+    {
+      "id": "case-033",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2042,
+      "month": 9,
+      "day": 3,
+      "hour": 23,
+      "minute": 45,
+      "gender": "male",
+      "dayBoundary": "jasi",
+      "expected": {
+        "year": "壬戌",
+        "month": "戊申",
+        "day": "乙巳",
+        "hour": "丙子"
+      }
+    },
+    {
+      "id": "case-034",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2050,
+      "month": 4,
+      "day": 8,
+      "hour": 21,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚午",
+        "month": "庚辰",
+        "day": "戊午",
+        "hour": "癸亥"
+      }
+    },
+    {
+      "id": "case-035",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1989,
+      "month": 2,
+      "day": 26,
+      "hour": 4,
+      "minute": 45,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己巳",
+        "month": "丙寅",
+        "day": "丁巳",
+        "hour": "壬寅"
+      }
+    },
+    {
+      "id": "case-036",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2068,
+      "month": 8,
+      "day": 6,
+      "hour": 16,
+      "minute": 15,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "戊子",
+        "month": "己未",
+        "day": "癸巳",
+        "hour": "庚申"
+      }
+    },
+    {
+      "id": "case-037",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2010,
+      "month": 6,
+      "day": 3,
+      "hour": 12,
+      "minute": 45,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚寅",
+        "month": "辛巳",
+        "day": "甲申",
+        "hour": "庚午"
+      }
+    },
+    {
+      "id": "case-038",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2076,
+      "month": 7,
+      "day": 17,
+      "hour": 2,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丙申",
+        "month": "乙未",
+        "day": "乙卯",
+        "hour": "丁丑"
+      }
+    },
+    {
+      "id": "case-039",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2051,
+      "month": 5,
+      "day": 9,
+      "hour": 4,
+      "minute": 15,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "辛未",
+        "month": "癸巳",
+        "day": "甲午",
+        "hour": "丙寅"
+      }
+    },
+    {
+      "id": "case-040",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2095,
+      "month": 2,
+      "day": 14,
+      "hour": 1,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙卯",
+        "month": "戊寅",
+        "day": "辛酉",
+        "hour": "己丑"
+      }
+    },
+    {
+      "id": "case-041",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2017,
+      "month": 3,
+      "day": 1,
+      "hour": 3,
+      "minute": 15,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丁酉",
+        "month": "壬寅",
+        "day": "丁亥",
+        "hour": "壬寅"
+      }
+    },
+    {
+      "id": "case-042",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2025,
+      "month": 6,
+      "day": 14,
+      "hour": 5,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙巳",
+        "month": "壬午",
+        "day": "甲寅",
+        "hour": "丁卯"
+      }
+    },
+    {
+      "id": "case-043",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1973,
+      "month": 5,
+      "day": 13,
+      "hour": 16,
+      "minute": 15,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "癸丑",
+        "month": "丁巳",
+        "day": "己酉",
+        "hour": "壬申"
+      }
+    },
+    {
+      "id": "case-044",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1906,
+      "month": 10,
+      "day": 26,
+      "hour": 8,
+      "minute": 30,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丙午",
+        "month": "戊戌",
+        "day": "癸卯",
+        "hour": "丙辰"
+      }
+    },
+    {
+      "id": "case-045",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1915,
+      "month": 10,
+      "day": 20,
+      "hour": 8,
+      "minute": 0,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "乙卯",
+        "month": "丙戌",
+        "day": "甲申",
+        "hour": "戊辰"
+      }
+    },
+    {
+      "id": "case-046",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1979,
+      "month": 11,
+      "day": 13,
+      "hour": 12,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己未",
+        "month": "乙亥",
+        "day": "甲申",
+        "hour": "庚午"
+      }
+    },
+    {
+      "id": "case-047",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1924,
+      "month": 12,
+      "day": 13,
+      "hour": 11,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "甲子",
+        "month": "丙子",
+        "day": "丙寅",
+        "hour": "甲午"
+      }
+    },
+    {
+      "id": "case-048",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2061,
+      "month": 9,
+      "day": 14,
+      "hour": 7,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "辛巳",
+        "month": "丁酉",
+        "day": "乙未",
+        "hour": "庚辰"
+      }
+    },
+    {
+      "id": "case-049",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1906,
+      "month": 3,
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丙午",
+        "month": "庚寅",
+        "day": "乙巳",
+        "hour": "丁亥"
+      }
+    },
+    {
+      "id": "case-050",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1932,
+      "month": 4,
+      "day": 6,
+      "hour": 19,
+      "minute": 45,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "壬申",
+        "month": "甲辰",
+        "day": "丁酉",
+        "hour": "庚戌"
+      }
+    },
+    {
+      "id": "case-051",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2048,
+      "month": 1,
+      "day": 25,
+      "hour": 3,
+      "minute": 15,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "丁卯",
+        "month": "癸丑",
+        "day": "甲午",
+        "hour": "丙寅"
+      }
+    },
+    {
+      "id": "case-052",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2019,
+      "month": 7,
+      "day": 7,
+      "hour": 9,
+      "minute": 30,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己亥",
+        "month": "庚午",
+        "day": "乙巳",
+        "hour": "辛巳"
+      }
+    },
+    {
+      "id": "case-053",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1928,
+      "month": 2,
+      "day": 20,
+      "hour": 1,
+      "minute": 15,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "戊辰",
+        "month": "甲寅",
+        "day": "庚寅",
+        "hour": "丁丑"
+      }
+    },
+    {
+      "id": "case-054",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2058,
+      "month": 2,
+      "day": 11,
+      "hour": 15,
+      "minute": 30,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "戊寅",
+        "month": "甲寅",
+        "day": "甲辰",
+        "hour": "壬申"
+      }
+    },
+    {
+      "id": "case-055",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2039,
+      "month": 2,
+      "day": 12,
+      "hour": 7,
+      "minute": 45,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己未",
+        "month": "丙寅",
+        "day": "乙丑",
+        "hour": "庚辰"
+      }
+    },
+    {
+      "id": "case-056",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1989,
+      "month": 1,
+      "day": 27,
+      "hour": 16,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "戊辰",
+        "month": "乙丑",
+        "day": "丁亥",
+        "hour": "戊申"
+      }
+    },
+    {
+      "id": "case-057",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2011,
+      "month": 11,
+      "day": 16,
+      "hour": 15,
+      "minute": 45,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "辛卯",
+        "month": "己亥",
+        "day": "乙亥",
+        "hour": "甲申"
+      }
+    },
+    {
+      "id": "case-058",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1982,
+      "month": 6,
+      "day": 17,
+      "hour": 16,
+      "minute": 0,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "壬戌",
+        "month": "丙午",
+        "day": "辛未",
+        "hour": "丙申"
+      }
+    },
+    {
+      "id": "case-059",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1999,
+      "month": 4,
+      "day": 8,
+      "hour": 5,
+      "minute": 30,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "己卯",
+        "month": "戊辰",
+        "day": "庚寅",
+        "hour": "己卯"
+      }
+    },
+    {
+      "id": "case-060",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 1951,
+      "month": 9,
+      "day": 21,
+      "hour": 6,
+      "minute": 30,
+      "gender": "female",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "辛卯",
+        "month": "丁酉",
+        "day": "甲子",
+        "hour": "丁卯"
+      }
+    },
+    {
+      "id": "case-061",
+      "note": "무작위",
+      "calendar": "solar",
+      "year": 2090,
+      "month": 4,
+      "day": 11,
+      "hour": 11,
+      "minute": 45,
+      "gender": "male",
+      "dayBoundary": "midnight",
+      "expected": {
+        "year": "庚戌",
+        "month": "庚辰",
+        "day": "辛卯",
+        "hour": "甲午"
+      }
+    }
+  ]
+}

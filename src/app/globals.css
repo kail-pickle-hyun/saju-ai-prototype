@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #07060f;
+  color: #f4f1fb;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  word-break: keep-all;
+  overflow-x: hidden;
+}
+
+/* 밤하늘 배경 */
+.sky {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(124, 92, 255, 0.28), transparent 60%),
+    radial-gradient(800px 500px at 85% 10%, rgba(240, 180, 92, 0.12), transparent 60%),
+    radial-gradient(900px 700px at 10% 90%, rgba(80, 120, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, #07060f 0%, #0b0a18 45%, #07060f 100%);
+}
+
+.stars::before,
+.stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 28% 62%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 47% 28%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 68% 74%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 82% 34%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 92% 62%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 6% 84%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.2px 1.2px at 58% 8%, rgba(255, 255, 255, 0.7), transparent);
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+.stars::after {
+  animation-delay: 2.4s;
+  opacity: 0.6;
+  transform: translateY(8px) scale(1.04);
+}
+
+.card {
+  @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm;
+}
+
+.card-soft {
+  @apply rounded-2xl border border-white/[0.08] bg-white/[0.03];
+}
+
+.btn-primary {
+  @apply inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold-300 to-gold-400 px-6 py-4 text-base font-bold text-night-950 shadow-[0_10px_40px_-12px_rgba(240,180,92,0.8)] transition active:scale-[0.985] disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-5 py-3 text-sm font-medium text-white/80 transition active:scale-[0.985];
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs text-white/70;
+}
+
+.hairline {
+  @apply h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.12) 37%, rgba(255, 255, 255, 0.04) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
