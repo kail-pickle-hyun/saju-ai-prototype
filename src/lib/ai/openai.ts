@@ -1,6 +1,7 @@
 import type { SajuChart } from "../saju/types";
+import { normalizeSections } from "./normalize";
 import { buildSystemPrompt, buildUserPrompt } from "./prompt";
-import type { ReportSection, SajuReport } from "./types";
+import type { SajuReport } from "./types";
 
 /**
  * OpenAI Chat Completions 로 리포트를 만든다.
@@ -14,36 +15,6 @@ type OpenAIResponse = {
   choices?: Array<{ message?: { content?: string } }>;
   error?: { message?: string };
 };
-
-function normalizeSections(raw: unknown): ReportSection[] | null {
-  if (!Array.isArray(raw)) return null;
-  const wanted = ["core", "love", "year", "advice"] as const;
-  const sections: ReportSection[] = [];
-  for (const id of wanted) {
-    const found = raw.find((s) => s && typeof s === "object" && (s as { id?: string }).id === id);
-    if (!found) continue;
-    const value = found as { title?: unknown; body?: unknown; points?: unknown };
-    if (typeof value.body !== "string" || value.body.trim().length < 20) continue;
-    sections.push({
-      id,
-      title: typeof value.title === "string" && value.title.trim() ? value.title.trim() : defaultTitle(id),
-      body: value.body.trim(),
-      points: Array.isArray(value.points)
-        ? value.points.filter((p): p is string => typeof p === "string" && p.trim().length > 0).slice(0, 4)
-        : [],
-    });
-  }
-  return sections.length === 4 ? sections : null;
-}
-
-function defaultTitle(id: ReportSection["id"]): string {
-  return {
-    core: "타고난 성향",
-    love: "연애와 인연",
-    year: "올해의 흐름",
-    advice: "조언",
-  }[id];
-}
 
 export async function requestOpenAIReport(
   chart: SajuChart,
