@@ -1,6 +1,6 @@
 import type { SajuChart } from "../saju/types";
 
-export type ReportSource = "openai" | "mock";
+export type ReportSource = "gemini" | "openai" | "mock";
 
 export interface ReportSection {
   id: "core" | "love" | "year" | "advice";
