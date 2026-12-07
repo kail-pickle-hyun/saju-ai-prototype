@@ -87,13 +87,13 @@ export function ReportView({ request }: { request: ReportRequest }) {
     <div className="flex flex-col gap-4">
       <div className="rounded-3xl border border-lilac-300/25 bg-gradient-to-br from-lilac-400/15 via-white/[0.03] to-transparent p-5">
         <span className="chip mb-3 border-lilac-300/30 bg-lilac-300/10 text-lilac-200">
-          {report.source === "openai" ? "AI 리포트" : "샘플 리포트"}
+          {report.source === "mock" ? "샘플 리포트" : "AI 리포트"}
         </span>
         <h2 className="text-lg font-bold leading-snug text-white">{report.headline}</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-white/65">{report.summary}</p>
         {report.source === "mock" && (
           <p className="mt-3 text-[10px] leading-relaxed text-white/30">
-            OPENAI_API_KEY 가 설정되지 않아 만세력 값으로 만든 샘플 리포트입니다. 키를 넣으면 같은 흐름에서 AI
+            AI 키가 설정되지 않아 만세력 값으로 만든 샘플 리포트입니다. 키를 넣으면 같은 흐름에서 AI
             문장이 생성됩니다.
           </p>
         )}
