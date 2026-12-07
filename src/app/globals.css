@@ -3,83 +3,151 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  /* 시안 A · 모던 한지 — 디자인 토큰 */
+  --bg: #f9f8f3;
+  --surface: #ffffff;
+  --surface-sub: #f2f0e9;
+  --border: #e5e2d9;
+  --border-strong: #c8c3b5;
+  --text: #22221f;
+  --text-sub: #66635b;
+  --text-muted: #99958c;
+  --primary: #2c5e55;
+  --primary-light: #ebf2f0;
+  --accent: #a64b2a;
+  --accent-light: #f8ece8;
+
+  --wood: #3b7a57;
+  --fire: #c0392b;
+  --earth: #8d6e63;
+  --metal: #78909c;
+  --water: #2980b9;
+
+  --paper: #fffdf9;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --font-main: Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    sans-serif;
+}
+
+:root {
+  color-scheme: light;
 }
 
 html,
 body {
-  background-color: #07060f;
-  color: #f4f1fb;
+  background-color: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 body {
+  /* 한글 본문: 단어 단위 줄바꿈, 양끝 정렬 금지(단어 사이가 벌어짐) */
   word-break: keep-all;
+  text-align: left;
   overflow-x: hidden;
 }
 
-/* 밤하늘 배경 */
+::selection {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(44, 94, 85, 0.45);
+  outline-offset: 2px;
+}
+
+/* 종이 질감 — 아주 옅은 그라데이션만. 별·금색 글로우 없음 */
 .sky {
-  background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(124, 92, 255, 0.28), transparent 60%),
-    radial-gradient(800px 500px at 85% 10%, rgba(240, 180, 92, 0.12), transparent 60%),
-    radial-gradient(900px 700px at 10% 90%, rgba(80, 120, 255, 0.16), transparent 60%),
-    linear-gradient(180deg, #07060f 0%, #0b0a18 45%, #07060f 100%);
-}
-
-.stars::before,
-.stars::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  background-color: var(--bg);
   background-image:
-    radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1px 1px at 28% 62%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.2px 1.2px at 47% 28%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1px 1px at 68% 74%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1.6px 1.6px at 82% 34%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 92% 62%, rgba(255, 255, 255, 0.55), transparent),
-    radial-gradient(1px 1px at 6% 84%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1.2px 1.2px at 58% 8%, rgba(255, 255, 255, 0.7), transparent);
-  animation: twinkle 6s ease-in-out infinite;
+    radial-gradient(1100px 520px at 50% -12%, rgba(44, 94, 85, 0.045), transparent 62%),
+    radial-gradient(760px 460px at 108% 4%, rgba(166, 75, 42, 0.03), transparent 58%),
+    radial-gradient(900px 600px at -10% 92%, rgba(141, 110, 99, 0.03), transparent 60%),
+    linear-gradient(180deg, #fbfaf5 0%, #f9f8f3 42%, #f7f5ee 100%);
 }
 
-.stars::after {
-  animation-delay: 2.4s;
-  opacity: 0.6;
-  transform: translateY(8px) scale(1.04);
-}
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-surface p-5 shadow-soft;
+  }
 
-.card {
-  @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm;
-}
+  .card-soft {
+    @apply rounded-card border border-line bg-surfaceSub p-5;
+  }
 
-.card-soft {
-  @apply rounded-2xl border border-white/[0.08] bg-white/[0.03];
-}
+  .btn-primary {
+    @apply flex min-h-[52px] w-full items-center justify-center gap-2 rounded-card bg-jade px-6 py-3.5 text-base font-bold text-white no-underline transition active:opacity-90 disabled:opacity-50;
+  }
 
-.btn-primary {
-  @apply inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold-300 to-gold-400 px-6 py-4 text-base font-bold text-night-950 shadow-[0_10px_40px_-12px_rgba(240,180,92,0.8)] transition active:scale-[0.985] disabled:opacity-50;
-}
+  .btn-ghost {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-card border border-lineStrong bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition active:opacity-80;
+  }
 
-.btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-5 py-3 text-sm font-medium text-white/80 transition active:scale-[0.985];
-}
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-jadeSoft px-2.5 py-1 text-[11px] font-semibold leading-[1.4] text-jade;
+  }
 
-.chip {
-  @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs text-white/70;
-}
+  .pill {
+    @apply inline-flex items-center rounded-tile px-1.5 py-[2px] text-[10px] font-bold leading-[1.5] text-white;
+  }
 
-.hairline {
-  @apply h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent;
+  .input {
+    @apply min-h-[48px] w-full rounded-tile border border-lineStrong bg-surface px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-inkMuted focus:border-jade focus:ring-2 focus:ring-jade/15;
+  }
+
+  /* 선택 타일 — 선택 시 옥색 배경 + 테두리 */
+  .tile {
+    @apply flex min-h-[48px] flex-1 items-center justify-center rounded-tile border border-lineStrong bg-surface px-2 py-2.5 text-center text-[14px] text-inkSub transition active:opacity-90;
+  }
+
+  .tile-on {
+    @apply border-jade bg-jadeSoft font-bold text-jade;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+
+  /* 책·편지 느낌 리포트 종이 */
+  .report-paper {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 26px 20px 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  }
+
+  .report-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    background: var(--primary);
+  }
+
+  /* 본문 — 양끝 정렬 없이 왼쪽 정렬 */
+  .reading {
+    text-align: left;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #2d2b2a;
+  }
 }
 
 .shimmer {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.12) 37%, rgba(255, 255, 255, 0.04) 63%);
+  background: linear-gradient(90deg, #f2f0e9 25%, #faf9f4 37%, #f2f0e9 63%);
   background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+  animation: shimmer 1.8s linear infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar {

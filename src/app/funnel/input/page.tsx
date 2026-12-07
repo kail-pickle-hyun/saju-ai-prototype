@@ -84,44 +84,46 @@ export default function InputPage() {
     router.push(`/result?${params.toString()}`);
   }
 
+  const labelClass = "text-[12.5px] font-bold text-ink";
+
   return (
-    <main className="sky relative min-h-dvh overflow-hidden pb-32">
-      <header className="flex items-center justify-between px-5 pt-6">
-        <Link href="/" className="text-xs text-white/40">
+    <main className="sky relative min-h-dvh pb-32">
+      <header className="flex items-center justify-between border-b border-line px-5 pb-1 pt-4">
+        <Link href="/" className="inline-flex min-h-[44px] items-center text-xs text-inkSub">
           ← 나가기
         </Link>
-        <span className="text-[11px] text-white/35">1 / 2 단계</span>
+        <span className="text-[11px] text-inkSub">1 / 2 단계</span>
       </header>
 
       <div className="px-5 pt-6">
-        <h1 className="text-[22px] font-extrabold leading-snug text-white">
+        <h1 className="text-[22px] font-extrabold leading-[1.4] tracking-tight text-ink">
           당신의 여덟 글자를
           <br />
           알려주세요
         </h1>
-        <p className="mt-2 text-[12.5px] text-white/50">
+        <p className="mt-2 text-[12.5px] leading-relaxed text-inkSub">
           입력한 정보는 결과를 만드는 데에만 쓰입니다.
         </p>
       </div>
 
-      <div className="mt-6 flex flex-col gap-5 px-5">
+      <div className="mt-6 flex flex-col gap-3.5 px-5">
         {/* 이름 */}
-        <section className="card p-4">
-          <label className="text-[12px] font-medium text-white/60" htmlFor="name">
-            이름 <span className="text-white/30">(선택)</span>
+        <section className="card">
+          <label className={labelClass} htmlFor="name">
+            이름 <span className="font-normal text-inkSub">(선택)</span>
           </label>
           <input
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value.slice(0, 12))}
             placeholder="리포트에 표시될 이름"
-            className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-[14px] text-white placeholder:text-white/25 focus:border-gold-300/50 focus:outline-none"
+            className="input mt-2"
           />
         </section>
 
         {/* 성별 */}
-        <section className="card p-4">
-          <p className="text-[12px] font-medium text-white/60">성별</p>
+        <section className="card">
+          <p className={labelClass}>성별</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {([
               { value: "female", label: "여성" },
@@ -130,23 +132,22 @@ export default function InputPage() {
               <button
                 key={option.value}
                 type="button"
+                aria-pressed={gender === option.value}
                 onClick={() => setGender(option.value)}
-                className={`rounded-xl border py-3 text-[14px] font-medium transition ${
-                  gender === option.value
-                    ? "border-gold-300/60 bg-gold-300/15 text-gold-100"
-                    : "border-white/10 bg-white/[0.03] text-white/60"
-                }`}
+                className={`tile ${gender === option.value ? "tile-on" : ""}`}
               >
                 {option.label}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[10px] text-white/30">대운의 순행·역행을 정하는 데 쓰입니다.</p>
+          <p className="mt-2 text-[10.5px] leading-relaxed text-inkSub">
+            대운의 순행·역행을 정하는 데 쓰입니다.
+          </p>
         </section>
 
         {/* 양력/음력 */}
-        <section className="card p-4">
-          <p className="text-[12px] font-medium text-white/60">달력</p>
+        <section className="card">
+          <p className={labelClass}>달력</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {([
               { value: "solar", label: "양력" },
@@ -155,74 +156,74 @@ export default function InputPage() {
               <button
                 key={option.value}
                 type="button"
+                aria-pressed={calendar === option.value}
                 onClick={() => {
                   setCalendar(option.value);
                   if (option.value === "solar") setIsLeap(false);
                 }}
-                className={`rounded-xl border py-3 text-[14px] font-medium transition ${
-                  calendar === option.value
-                    ? "border-gold-300/60 bg-gold-300/15 text-gold-100"
-                    : "border-white/10 bg-white/[0.03] text-white/60"
-                }`}
+                className={`tile ${calendar === option.value ? "tile-on" : ""}`}
               >
                 {option.label}
               </button>
             ))}
           </div>
           {calendar === "lunar" && (
-            <label className="mt-3 flex items-center gap-2 text-[12px] text-white/55">
+            <label className="mt-3 flex min-h-[44px] cursor-pointer items-center gap-2 text-[12.5px] text-inkSub">
               <input
                 type="checkbox"
                 checked={isLeap}
                 onChange={(e) => setIsLeap(e.target.checked)}
-                className="h-4 w-4 accent-gold-300"
+                className="h-4 w-4 accent-[#2C5E55]"
               />
               윤달입니다
             </label>
           )}
           {calendar === "lunar" && (
-            <p className="mt-2 text-[10px] text-white/30">
+            <p className="mt-1 text-[10.5px] leading-relaxed text-inkSub">
               음력 생일은 양력으로 자동 변환해 계산합니다. 변환 결과는 리포트에 표시됩니다.
             </p>
           )}
         </section>
 
         {/* 생년월일 */}
-        <section className="card p-4">
-          <p className="text-[12px] font-medium text-white/60">생년월일</p>
+        <section className="card">
+          <p className={labelClass}>생년월일</p>
           <div className="mt-2 grid grid-cols-3 gap-2">
             <select
+              aria-label="출생 연도"
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-[13px] text-white focus:border-gold-300/50 focus:outline-none"
+              className="input px-2 text-[13px]"
             >
               <option value="">년도</option>
               {years.map((y) => (
-                <option key={y} value={y} className="bg-night-900">
+                <option key={y} value={y}>
                   {y}년
                 </option>
               ))}
             </select>
             <select
+              aria-label="출생 월"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-[13px] text-white focus:border-gold-300/50 focus:outline-none"
+              className="input px-2 text-[13px]"
             >
               <option value="">월</option>
               {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-                <option key={m} value={m} className="bg-night-900">
+                <option key={m} value={m}>
                   {m}월
                 </option>
               ))}
             </select>
             <select
+              aria-label="출생 일"
               value={day}
               onChange={(e) => setDay(e.target.value)}
-              className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-[13px] text-white focus:border-gold-300/50 focus:outline-none"
+              className="input px-2 text-[13px]"
             >
               <option value="">일</option>
               {Array.from({ length: calendar === "lunar" ? 30 : daysInMonth }, (_, i) => i + 1).map((d) => (
-                <option key={d} value={d} className="bg-night-900">
+                <option key={d} value={d}>
                   {d}일
                 </option>
               ))}
@@ -231,64 +232,57 @@ export default function InputPage() {
         </section>
 
         {/* 태어난 시간 */}
-        <section className="card p-4">
-          <div className="flex items-center justify-between">
-            <p className="text-[12px] font-medium text-white/60">태어난 시간</p>
+        <section className="card">
+          <div className="flex items-center justify-between gap-2">
+            <p className={labelClass}>태어난 시간</p>
             <button
               type="button"
+              aria-pressed={hourKey === null}
               onClick={() => setHourKey(null)}
-              className={`rounded-full border px-3 py-1 text-[11px] transition ${
-                hourKey === null
-                  ? "border-lilac-300/60 bg-lilac-300/15 text-lilac-100"
-                  : "border-white/10 text-white/40"
+              className={`inline-flex min-h-[44px] items-center rounded-tile border px-3 text-[11.5px] font-semibold transition ${
+                hourKey === null ? "border-jade bg-jadeSoft text-jade" : "border-lineStrong text-inkSub"
               }`}
             >
               모름
             </button>
           </div>
 
-          <div className="mt-3 grid grid-cols-4 gap-1.5">
+          <div className="mt-2 grid grid-cols-3 gap-1.5">
             {HOUR_OPTIONS.map((option) => (
               <button
                 key={option.key}
                 type="button"
+                aria-pressed={hourKey === option.key}
                 onClick={() => setHourKey(option.key)}
-                className={`rounded-xl border px-1 py-2 text-center transition ${
-                  hourKey === option.key
-                    ? "border-gold-300/60 bg-gold-300/15"
-                    : "border-white/[0.07] bg-white/[0.02]"
-                }`}
+                className={`tile min-h-[54px] flex-col py-2 ${hourKey === option.key ? "tile-on" : ""}`}
               >
+                <span className="block text-[12.5px] font-semibold">{option.label}</span>
                 <span
-                  className={`block text-[12px] font-medium ${
-                    hourKey === option.key ? "text-gold-100" : "text-white/60"
+                  className={`mt-0.5 block text-[9.5px] leading-tight ${
+                    hourKey === option.key ? "text-jade" : "text-inkSub"
                   }`}
                 >
-                  {option.label}
+                  {option.note}
                 </span>
-                <span className="block text-[9px] text-white/30">{option.note}</span>
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[10px] leading-relaxed text-white/30">
+          <p className="mt-2.5 text-[10.5px] leading-[1.7] text-inkSub">
             시간을 모르면 시주를 빼고 계산합니다. 출생 시각이 절입(절기)과 가까우면 결과에 안내가 표시됩니다.
           </p>
         </section>
 
         {/* 관심 주제 */}
-        <section className="card p-4">
-          <p className="text-[12px] font-medium text-white/60">가장 궁금한 것</p>
-          <div className="mt-2 flex gap-2">
+        <section className="card">
+          <p className={labelClass}>가장 궁금한 것</p>
+          <div className="mt-2 grid grid-cols-4 gap-1.5">
             {THEMES.map((t) => (
               <button
                 key={t}
                 type="button"
+                aria-pressed={theme === t}
                 onClick={() => setTheme(t)}
-                className={`flex-1 rounded-xl border py-2.5 text-[12px] transition ${
-                  theme === t
-                    ? "border-lilac-300/60 bg-lilac-300/15 text-lilac-100"
-                    : "border-white/10 bg-white/[0.03] text-white/55"
-                }`}
+                className={`tile ${theme === t ? "tile-on" : ""}`}
               >
                 {t}
               </button>
@@ -297,19 +291,22 @@ export default function InputPage() {
         </section>
 
         {/* 고급 설정 */}
-        <section className="card p-4">
+        <section className="card">
           <button
             type="button"
+            aria-expanded={advanced}
             onClick={() => setAdvanced((v) => !v)}
-            className="flex w-full items-center justify-between text-[12px] text-white/55"
+            className="flex min-h-[44px] w-full items-center justify-between gap-2 text-[12.5px] font-bold text-ink"
           >
             고급 설정 (일주 기준·진태양시)
-            <span className="text-white/30">{advanced ? "−" : "+"}</span>
+            <span aria-hidden className="text-[15px] font-normal text-inkMuted">
+              {advanced ? "−" : "+"}
+            </span>
           </button>
           {advanced && (
-            <div className="mt-3 flex flex-col gap-3">
+            <div className="mt-1 flex flex-col gap-3">
               <div>
-                <p className="text-[11px] text-white/45">일주가 바뀌는 기준</p>
+                <p className="text-[11px] text-inkSub">일주가 바뀌는 기준</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {([
                     { value: "midnight", label: "자정 (00:00)" },
@@ -318,19 +315,16 @@ export default function InputPage() {
                     <button
                       key={opt.value}
                       type="button"
+                      aria-pressed={boundary === opt.value}
                       onClick={() => setBoundary(opt.value)}
-                      className={`rounded-xl border py-2 text-[11px] ${
-                        boundary === opt.value
-                          ? "border-gold-300/60 bg-gold-300/15 text-gold-100"
-                          : "border-white/10 text-white/50"
-                      }`}
+                      className={`tile min-h-[44px] text-[12px] ${boundary === opt.value ? "tile-on" : ""}`}
                     >
                       {opt.label}
                     </button>
                   ))}
                 </div>
               </div>
-              <p className="text-[10px] leading-relaxed text-white/30">
+              <p className="text-[10.5px] leading-[1.7] text-inkSub">
                 진태양시 보정은 결과 화면에서 켜고 끌 수 있습니다. 기본값은 한국 표준시(동경 135도) 기준입니다.
               </p>
             </div>
@@ -338,14 +332,21 @@ export default function InputPage() {
         </section>
 
         {error && (
-          <p className="rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-[12px] text-rose-100">
+          <p
+            role="alert"
+            className="rounded-tile border border-clay/30 bg-claySoft px-4 py-3 text-[12px] font-medium text-clay"
+          >
             {error}
           </p>
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[480px] bg-gradient-to-t from-night-950 via-night-950/95 to-transparent px-5 pb-5 pt-8">
-        <button onClick={submit} disabled={submitting} className="btn-primary">
+      <div className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[480px] border-t border-line bg-bg/95 px-5 pb-4 pt-3 backdrop-blur-sm">
+        <button
+          onClick={submit}
+          disabled={submitting}
+          className="btn-primary disabled:opacity-60"
+        >
           {submitting ? "여덟 글자를 세는 중…" : "내 사주 보기"}
         </button>
       </div>

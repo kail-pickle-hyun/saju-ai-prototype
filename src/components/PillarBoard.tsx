@@ -1,46 +1,64 @@
-import { ELEMENT_COLOR, type PillarView } from "@/lib/saju";
+import type { PillarView } from "@/lib/saju";
+import { ELEMENT_TONE } from "./elementTone";
 
 function PillarColumn({ pillar }: { pillar: PillarView }) {
-  const stemColor = ELEMENT_COLOR[pillar.stem.element];
-  const branchColor = ELEMENT_COLOR[pillar.branch.element];
+  const stemTone = ELEMENT_TONE[pillar.stem.element];
+  const branchTone = ELEMENT_TONE[pillar.branch.element];
   return (
     <div
-      className={`relative flex flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-3 ${
-        pillar.isDayMaster
-          ? "border border-gold-300/40 bg-gold-300/[0.07]"
-          : "border border-white/[0.07] bg-white/[0.025]"
+      className={`flex flex-1 flex-col items-center rounded-tile px-1 py-2 text-center ${
+        pillar.isDayMaster ? "border-2 border-jade bg-jadeSoft" : "border border-line bg-surfaceSub"
       }`}
     >
-      {pillar.isDayMaster && (
-        <span className="absolute -top-2 rounded-full bg-gold-300 px-2 py-[2px] text-[10px] font-bold text-night-950">
-          나
+      {/* 기둥 이름 + '나' 배지 — 겹치지 않게 한 줄에 나란히 */}
+      <div className="flex items-center gap-1">
+        <span className={`text-[10px] ${pillar.isDayMaster ? "font-bold text-jade" : "text-inkSub"}`}>
+          {pillar.label}
         </span>
-      )}
-      <span className="text-[10px] tracking-wide text-white/45">{pillar.label}</span>
-      <span className="text-2xl font-semibold" style={{ color: stemColor }}>
+        {pillar.isDayMaster && (
+          <span className="rounded bg-jade px-1 py-px text-[9px] font-bold leading-[1.5] text-white">
+            나
+          </span>
+        )}
+      </div>
+
+      <span
+        className="pill mt-1.5"
+        style={{ backgroundColor: stemTone.solid }}
+        title={`천간 ${pillar.stem.tenGod}`}
+      >
+        {pillar.stem.tenGod}
+      </span>
+      <span className="mt-1 text-[21px] font-extrabold leading-none" style={{ color: stemTone.text }}>
         {pillar.stem.hanja}
       </span>
-      <span className="text-[11px] text-white/55">{pillar.stem.ko}</span>
-      <span className="my-[2px] h-px w-6 bg-white/10" />
-      <span className="text-2xl font-semibold" style={{ color: branchColor }}>
+      <span className="mt-0.5 text-[9.5px] text-inkSub">{pillar.stem.ko}</span>
+
+      <span aria-hidden className="my-1.5 h-px w-5 bg-lineStrong/70" />
+
+      <span
+        className="pill"
+        style={{ backgroundColor: branchTone.solid }}
+        title={`지지 ${pillar.branch.tenGod}`}
+      >
+        {pillar.branch.tenGod}
+      </span>
+      <span className="mt-1 text-[21px] font-extrabold leading-none" style={{ color: branchTone.text }}>
         {pillar.branch.hanja}
       </span>
-      <span className="text-[11px] text-white/55">{pillar.branch.ko}</span>
-      <div className="mt-1 flex flex-col items-center gap-[2px]">
-        <span className="text-[10px] text-white/45">{pillar.stem.tenGod}</span>
-        <span className="text-[10px] text-white/30">{pillar.branch.tenGod}</span>
-      </div>
-      <span className="mt-1 text-[9px] text-white/25">{pillar.nayin}</span>
+      <span className="mt-0.5 text-[9.5px] text-inkSub">{pillar.branch.ko}</span>
+
+      <span className="mt-1.5 text-[9px] leading-tight text-inkSub">{pillar.nayin}</span>
     </div>
   );
 }
 
 function EmptyColumn() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-white/10 bg-white/[0.015] px-1 py-3">
-      <span className="text-[10px] tracking-wide text-white/30">시주</span>
-      <span className="text-2xl font-semibold text-white/20">?</span>
-      <span className="text-[10px] text-white/25">시간 모름</span>
+    <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-tile border border-dashed border-lineStrong bg-surface/60 px-1 py-2 text-center">
+      <span className="text-[10px] text-inkSub">시주</span>
+      <span className="text-[21px] font-extrabold leading-none text-inkMuted">?</span>
+      <span className="text-[9.5px] leading-tight text-inkSub">시간 모름</span>
     </div>
   );
 }
@@ -51,11 +69,12 @@ export function PillarBoard({
   pillars: { year: PillarView; month: PillarView; day: PillarView; hour: PillarView | null };
 }) {
   return (
-    <div className="flex gap-2">
-      <PillarColumn pillar={pillars.year} />
-      <PillarColumn pillar={pillars.month} />
-      <PillarColumn pillar={pillars.day} />
+    <div className="flex gap-1.5">
+      {/* 전통 만세력 배열: 시 · 일 · 월 · 년 (오른쪽이 년주) */}
       {pillars.hour ? <PillarColumn pillar={pillars.hour} /> : <EmptyColumn />}
+      <PillarColumn pillar={pillars.day} />
+      <PillarColumn pillar={pillars.month} />
+      <PillarColumn pillar={pillars.year} />
     </div>
   );
 }

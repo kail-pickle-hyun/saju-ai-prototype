@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const REVIEWS = [
@@ -30,22 +29,22 @@ const REVIEWS = [
 
 const FEATURES = [
   {
-    icon: "🜂",
+    icon: "性",
     title: "타고난 성향",
     body: "일간과 십성으로 보는 기본 결. 강점과 주의점을 구체적으로 짚어드려요.",
   },
   {
-    icon: "♡",
+    icon: "緣",
     title: "연애·인연",
     body: "배우자궁과 인연의 자리로 보는 관계의 결. 어떤 사람이 오래 남는지 알려드려요.",
   },
   {
-    icon: "☀",
+    icon: "運",
     title: "올해의 흐름",
     body: "세운과 대운으로 보는 지금 구간. 결정을 미룰 때와 밀어붙일 때를 구분해요.",
   },
   {
-    icon: "✧",
+    icon: "慧",
     title: "지금의 조언",
     body: "부족한 오행을 채우는 생활 습관과 행운 포인트까지 한 장에 정리합니다.",
   },
@@ -76,137 +75,118 @@ const FAQ = [
   },
 ];
 
+/** 원국표 미리보기 — 시주·일주(나)·월주·년주 */
+const PREVIEW_PILLARS = [
+  { label: "시주", hanja: "甲午", ko: "갑오" },
+  { label: "일주", hanja: "辛巳", ko: "신사", me: true },
+  { label: "월주", hanja: "戊戌", ko: "무술" },
+  { label: "년주", hanja: "丙子", ko: "병자" },
+];
+
+const PREVIEW_ELEMENTS = [
+  { el: "목", ratio: 15, tone: "#3B7A57" },
+  { el: "화", ratio: 35, tone: "#C0392B" },
+  { el: "토", ratio: 25, tone: "#8D6E63" },
+  { el: "금", ratio: 15, tone: "#78909C" },
+  { el: "수", ratio: 10, tone: "#2980B9" },
+];
+
 export default function LandingPage() {
   return (
-    <main className="sky stars relative min-h-dvh overflow-hidden pb-28">
+    <main className="sky relative min-h-dvh pb-10">
       {/* 상단 바 */}
-      <header className="relative z-10 flex items-center justify-between px-5 pt-6">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">🔮</span>
-          <span className="text-sm font-bold tracking-tight text-white">사주한끗</span>
-        </div>
-        <span className="chip border-gold-300/25 bg-gold-300/10 text-gold-200">무료 프로토타입</span>
+      <header className="flex items-center justify-between border-b border-line px-5 pb-1 pt-4">
+        <Link href="/" className="flex min-h-[44px] items-center gap-2">
+          <span aria-hidden className="text-lg leading-none">
+            🔮
+          </span>
+          <span className="text-[17px] font-extrabold tracking-tight text-ink">사주한끗</span>
+        </Link>
+        <span className="chip">무료 프로토타입</span>
       </header>
 
       {/* 히어로 */}
-      <section className="relative z-10 px-5 pt-5">
-        <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-night-900 shadow-glow">
-          <Image
-            src="/hero-character.jpg"
-            alt="밤하늘 아래에서 여덟 글자를 읽는 모습"
-            width={760}
-            height={1350}
-            priority
-            className="h-[430px] w-full object-cover object-[50%_26%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/60 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5">
-            <p className="text-[10px] tracking-[0.22em] text-lilac-300/80">만세력 엔진 × AI</p>
-            <h1 className="mt-2 text-[27px] font-extrabold leading-[1.3] tracking-tight text-white">
-              타고난 한 끗이
-              <br />
-              <span className="bg-gradient-to-r from-gold-200 via-gold-300 to-lilac-300 bg-clip-text text-transparent">
-                인생의 방향을 바꿉니다
-              </span>
-            </h1>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-white/65">
-              생년월일시 여덟 글자로 성향·연애·올해 흐름까지.
-              <br />
-              직접 계산한 만세력 위에 AI가 문장을 얹습니다.
-            </p>
-          </div>
-        </div>
+      <section className="px-5 pt-9 text-center">
+        <p className="text-[10px] font-semibold tracking-[0.24em] text-jade">만세력 엔진 × AI</p>
+        <h1 className="mx-auto mt-3 max-w-[330px] text-[26px] font-extrabold leading-[1.34] tracking-tight text-ink">
+          타고난 한 끗이
+          <br />
+          인생의 방향을 바꿉니다
+        </h1>
+        <p className="mx-auto mt-3 max-w-[320px] text-[13px] leading-[1.8] text-inkSub">
+          생년월일시 여덟 글자로 성향·연애·올해 흐름까지.
+          <br />
+          직접 계산한 만세력 위에 AI가 명확한 문장을 얹습니다.
+        </p>
 
-        <div className="mt-5">
-          <Link href="/funnel/intro" className="btn-primary">
-            내 사주 보러 가기
-            <span aria-hidden>→</span>
-          </Link>
-          <p className="mt-3 text-center text-[11px] text-white/35">무료 · 회원가입 없이 · 3분 소요</p>
-        </div>
+        <Link href="/funnel/intro" className="btn-primary mt-6">
+          내 사주 보러 가기
+          <span aria-hidden>→</span>
+        </Link>
+        <p className="mt-2.5 text-[11px] text-inkSub">무료 · 회원가입 없이 · 3분 소요</p>
       </section>
 
       {/* 원국표 미리보기 */}
-      <section className="relative z-10 mt-10 px-5">
-        <div className="card animate-fade-in p-5 [animation-delay:260ms]">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-[11px] text-white/45">이런 결과가 나옵니다</span>
-            <span className="text-[10px] text-white/25">예시 원국</span>
+      <section className="mt-8 px-5">
+        <div className="card animate-fade-in [animation-delay:200ms]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-[13.5px] font-bold text-ink">만세력 원국표 미리보기</h2>
+            <span className="chip">예시</span>
           </div>
-          <div className="flex gap-2">
-            {[
-              { label: "년주", stem: "丙", branch: "子", sc: "#f87171", bc: "#60a5fa" },
-              { label: "월주", stem: "戊", branch: "戌", sc: "#fbbf24", bc: "#fbbf24" },
-              { label: "일주", stem: "辛", branch: "巳", sc: "#e5e7eb", bc: "#f87171", me: true },
-              { label: "시주", stem: "甲", branch: "午", sc: "#4ade80", bc: "#f87171" },
-            ].map((p) => (
+
+          <div className="grid grid-cols-4 gap-1.5">
+            {PREVIEW_PILLARS.map((p) => (
               <div
                 key={p.label}
-                className={`flex flex-1 flex-col items-center rounded-2xl border py-3 ${
-                  p.me ? "border-gold-300/40 bg-gold-300/[0.07]" : "border-white/[0.07] bg-white/[0.02]"
+                className={`flex flex-col items-center justify-center rounded-tile px-1 py-2.5 ${
+                  p.me ? "border-2 border-jade bg-jadeSoft" : "border border-line bg-surfaceSub"
                 }`}
               >
-                <span className="text-[10px] text-white/40">{p.label}</span>
-                <span className="mt-1 text-xl font-semibold" style={{ color: p.sc }}>
-                  {p.stem}
+                <span className={`text-[10.5px] ${p.me ? "font-bold text-jade" : "text-inkSub"}`}>
+                  {p.label}
+                  {p.me && <span className="ml-0.5 font-bold">(나)</span>}
                 </span>
-                <span className="h-px w-5 bg-white/10" />
-                <span className="text-xl font-semibold" style={{ color: p.bc }}>
-                  {p.branch}
+                <span className="mt-1 text-[19px] font-extrabold leading-tight tracking-tight text-ink">
+                  {p.hanja}
                 </span>
+                <span className="mt-0.5 text-[10.5px] text-inkSub">{p.ko}</span>
               </div>
             ))}
           </div>
-          <div className="mt-4 flex items-center gap-2">
-            {[
-              { el: "목", c: "#4ade80" },
-              { el: "화", c: "#f87171" },
-              { el: "토", c: "#fbbf24" },
-              { el: "금", c: "#e5e7eb" },
-              { el: "수", c: "#60a5fa" },
-            ].map((e) => (
-              <div key={e.el} className="flex-1">
-                <div className="h-1.5 rounded-full" style={{ backgroundColor: e.c, opacity: 0.75 }} />
-                <p className="mt-1 text-center text-[10px] text-white/35">{e.el}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 후기 */}
-      <section className="relative z-10 mt-12">
-        <div className="px-5">
-          <h2 className="text-base font-bold text-white/90">먼저 본 사람들</h2>
-          <p className="mt-1 text-[11px] text-white/35">
-            프로토타입 데모용 예시 후기입니다 (실제 이용자 후기 아님)
-          </p>
-        </div>
-        <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto px-5 pb-2">
-          {REVIEWS.map((r) => (
-            <article key={r.name} className="card w-[248px] shrink-0 p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-white/80">
-                  {r.name} <span className="font-normal text-white/35">{r.meta}</span>
-                </span>
-                <span className="text-[11px] text-gold-300">{"★".repeat(r.stars)}</span>
-              </div>
-              <p className="mt-2 text-[12px] leading-relaxed text-white/60">{r.text}</p>
-            </article>
-          ))}
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10.5px] text-inkSub">
+              <span className="font-semibold text-ink">오행 분포</span>
+              <span>목 15% 화 35% 토 25% 금 15% 수 10%</span>
+            </div>
+            <div className="mt-1.5 flex h-2.5 overflow-hidden rounded-full bg-surfaceSub">
+              {PREVIEW_ELEMENTS.map((e) => (
+                <span
+                  key={e.el}
+                  title={`${e.el} ${e.ratio}%`}
+                  style={{ width: `${e.ratio}%`, backgroundColor: e.tone }}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* 3단계 */}
-      <section className="relative z-10 mt-12 px-5">
-        <h2 className="text-base font-bold text-white/90">3분이면 끝납니다</h2>
-        <div className="mt-4 flex flex-col gap-3">
-          {STEPS.map((s) => (
-            <div key={s.n} className="card-soft flex gap-4 p-4">
-              <span className="text-sm font-bold text-gold-300/80">{s.n}</span>
+      <section className="mt-9 px-5">
+        <h2 className="text-[15px] font-extrabold tracking-tight text-ink">3분이면 끝납니다</h2>
+        <div className="mt-3 overflow-hidden rounded-card border border-line bg-surface shadow-soft">
+          {STEPS.map((s, i) => (
+            <div
+              key={s.n}
+              className={`flex gap-3.5 px-4 py-3.5 ${i > 0 ? "border-t border-line" : ""}`}
+            >
+              <span className="w-6 shrink-0 pt-0.5 text-[12px] font-extrabold tracking-[0.08em] text-jade">
+                {s.n}
+              </span>
               <div>
-                <p className="text-[13px] font-semibold text-white/85">{s.title}</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-white/50">{s.body}</p>
+                <p className="text-[13px] font-bold text-ink">{s.title}</p>
+                <p className="mt-1 text-[12px] leading-[1.7] text-inkSub">{s.body}</p>
               </div>
             </div>
           ))}
@@ -214,66 +194,112 @@ export default function LandingPage() {
       </section>
 
       {/* 기능 */}
-      <section className="relative z-10 mt-12 px-5">
-        <h2 className="text-base font-bold text-white/90">리포트에 담기는 것</h2>
-        <div className="mt-4 grid grid-cols-2 gap-3">
+      <section className="mt-9 px-5">
+        <h2 className="text-[15px] font-extrabold tracking-tight text-ink">리포트에 담기는 것</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2.5">
           {FEATURES.map((f) => (
             <div key={f.title} className="card p-4">
-              <span className="text-lg text-gold-300">{f.icon}</span>
-              <p className="mt-2 text-[13px] font-semibold text-white/85">{f.title}</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-white/45">{f.body}</p>
+              <span
+                aria-hidden
+                className="grid h-8 w-8 place-items-center rounded-full bg-jadeSoft text-[15px] font-semibold leading-none text-jade"
+              >
+                {f.icon}
+              </span>
+              <p className="mt-2.5 text-[13px] font-bold text-ink">{f.title}</p>
+              <p className="mt-1 text-[11.5px] leading-[1.65] text-inkSub">{f.body}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* 후기 */}
+      <section className="mt-9 px-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+          <h2 className="text-[15px] font-extrabold tracking-tight text-ink">먼저 본 사람들</h2>
+          <span className="text-[10.5px] text-inkSub">(예시)</span>
+        </div>
+        <p className="mt-1 text-[10.5px] leading-relaxed text-inkSub">
+          프로토타입 데모용 예시 후기입니다 (실제 이용자 후기 아님)
+        </p>
+
+        <div className="mt-3 flex flex-col gap-2.5">
+          {REVIEWS.map((r) => (
+            <article key={r.name} className="card p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-bold text-ink">
+                  {r.name} <span className="font-normal text-inkSub">{r.meta}</span>
+                </span>
+                <span aria-label={`별점 ${r.stars}점`} className="text-[10.5px] tracking-[0.08em] text-clay">
+                  {"★".repeat(r.stars)}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[12px] leading-[1.75] text-inkSub">
+                <span aria-hidden className="mr-0.5 text-clay">
+                  “
+                </span>
+                {r.text}
+                <span aria-hidden className="ml-0.5 text-clay">
+                  ”
+                </span>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section className="relative z-10 mt-12 px-5">
-        <h2 className="text-base font-bold text-white/90">자주 묻는 질문</h2>
-        <div className="mt-4 flex flex-col gap-2">
+      <section className="mt-9 px-5">
+        <h2 className="text-[15px] font-extrabold tracking-tight text-ink">자주 묻는 질문</h2>
+        <div className="card mt-3 px-4 py-1">
           {FAQ.map((item) => (
-            <details key={item.q} className="card-soft group p-4">
-              <summary className="cursor-pointer list-none text-[13px] font-medium text-white/80 marker:hidden">
-                <span className="mr-2 text-gold-300/70">Q</span>
-                {item.q}
+            <details key={item.q} className="group border-b border-line py-1 last:border-b-0">
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 text-[13px] font-semibold leading-snug text-ink [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span aria-hidden className="mr-1.5 font-bold text-jade">
+                    Q
+                  </span>
+                  {item.q}
+                </span>
+                <span
+                  aria-hidden
+                  className="shrink-0 text-[16px] font-normal text-inkMuted transition group-open:rotate-45"
+                >
+                  +
+                </span>
               </summary>
-              <p className="mt-2 pl-5 text-[12px] leading-relaxed text-white/50">{item.a}</p>
+              <p className="pb-3 pl-[22px] pr-1 text-[12px] leading-[1.75] text-inkSub">{item.a}</p>
             </details>
           ))}
         </div>
       </section>
 
       {/* 마지막 CTA */}
-      <section className="relative z-10 mt-12 px-5">
-        <div className="rounded-3xl border border-lilac-300/25 bg-gradient-to-br from-lilac-400/15 to-transparent p-6 text-center">
-          <p className="text-[15px] font-bold text-white">내 여덟 글자가 궁금하다면</p>
-          <p className="mt-1 text-[12px] text-white/55">지금 바로 확인해 보세요. 무료입니다.</p>
-          <Link href="/funnel/intro" className="btn-primary mt-5">
+      <section className="mt-9 px-5">
+        <div className="rounded-panel bg-jade px-6 py-7 text-center">
+          <p className="text-[16px] font-extrabold tracking-tight text-white">내 여덟 글자가 궁금하다면</p>
+          <p className="mt-1.5 text-[12px] text-white/75">지금 바로 확인해 보세요. 무료입니다.</p>
+          <Link
+            href="/funnel/intro"
+            className="mt-5 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-card bg-surface px-6 py-3.5 text-base font-bold text-jade no-underline transition active:opacity-90"
+          >
             내 사주 보러 가기
+            <span aria-hidden>→</span>
           </Link>
         </div>
       </section>
 
       {/* 푸터 */}
-      <footer className="relative z-10 mt-10 px-5 pb-8">
+      <footer className="mt-9 px-5">
         <div className="hairline mb-4" />
-        <p className="text-[10px] leading-relaxed text-white/30">
+        <p className="text-[10px] leading-[1.8] text-inkSub">
           사주한끗은 재미와 자기이해를 위한 서비스입니다. 의료·법률·투자 판단을 대신하지 않으며, 결과를
           근거로 한 중요한 결정은 본인의 판단과 전문가 상담을 우선해 주세요. 만 19세 미만은 보호자 동의 후
           이용해 주세요.
         </p>
-        <p className="mt-3 text-[10px] text-white/20">
+        <p className="mt-3 text-[10px] text-inkSub">
           © {new Date().getFullYear()} 사주한끗 · 프로토타입 · 만세력 계산 엔진 자체 구현
         </p>
       </footer>
-
-      {/* 모바일 고정 CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[480px] bg-gradient-to-t from-night-950 via-night-950/95 to-transparent px-5 pb-5 pt-8">
-        <Link href="/funnel/intro" className="btn-primary">
-          내 사주 보러 가기
-          <span aria-hidden>→</span>
-        </Link>
-      </div>
     </main>
   );
 }

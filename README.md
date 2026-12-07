@@ -58,7 +58,9 @@ src/
    │  └─ data/                    절기 표 · 음력 표 (생성 스크립트로 재생성)
    └─ ai/
       ├─ prompt.ts                만세력 → 프롬프트 직렬화
-      ├─ openai.ts                Chat Completions 호출 + 응답 검증
+      ├─ normalize.ts             AI 응답 sections 정규화 (배열·객체 맵 모두)
+      ├─ gemini.ts                Gemini API 호출 (무료 티어, 기본 경로)
+      ├─ openai.ts                Chat Completions 호출 + 응답 검증 (대안)
       ├─ mock.ts                  API 키 없을 때의 결정적 폴백 리포트
       └─ index.ts                 generateReport()
 ```
@@ -120,7 +122,7 @@ python3 scripts/verify_saju.py   # 독립 구현(파이썬) + lunar_python 대�
 ```bash
 # Node.js 20.9+ (Next.js 15)
 npm install
-cp .env.example .env.local     # OPENAI_API_KEY 는 없어도 됩니다
+cp .env.example .env.local     # GEMINI_API_KEY 는 없어도 됩니다
 npm run dev                    # http://localhost:3000
 ```
 
@@ -133,7 +135,9 @@ npm run verify                 # 엔진 검증
 
 | 이름 | 필수 | 설명 |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | ✕ | 없으면 mock 리포트로 동작. 있으면 실제 생성 |
+| `GEMINI_API_KEY` | ✕ | Google Gemini API 키(무료 티어). 있으면 Gemini 로 실제 생성, 없으면 다음 후보로 폴백 |
+| `GEMINI_MODEL` | ✕ | 기본 `gemini-3.5-flash-lite` |
+| `OPENAI_API_KEY` | ✕ | 대안. Gemini 키가 없거나 실패할 때만 사용. 둘 다 없으면 mock 리포트 |
 | `OPENAI_MODEL` | ✕ | 기본 `gpt-4o-mini` |
 | `NEXT_PUBLIC_TOSS_CLIENT_KEY` 등 | ✕ | 결제 연결 시 사용 (아래 5장) |
 
@@ -143,7 +147,7 @@ npm run verify                 # 엔진 검증
 
 1. 이 저장소를 GitHub 에 올린 뒤 [vercel.com/new](https://vercel.com/new) 에서 **Import**.
 2. Framework Preset 은 자동으로 **Next.js** 로 잡힙니다. 빌드 설정은 그대로 두면 됩니다.
-3. Environment Variables 에 `OPENAI_API_KEY` 를 넣으면 AI 리포트가 켜집니다. (비워 두면 mock)
+3. Environment Variables 에 `GEMINI_API_KEY` 를 넣으면 AI 리포트가 켜집니다. (비워 두면 mock)
 4. Deploy.
 
 CLI 로 하려면:
@@ -233,7 +237,7 @@ const res = await fetch("https://api.openai.com/v1/images/generations", {
 - **신강/신약**: 용신을 정하는 정밀 산출이 아니라 화면 요약용 휴리스틱입니다. 유료 기능으로 확장할 때
   조후·통관까지 반영한 엔진으로 교체하는 것을 권합니다.
 - **mock 리포트**: 규칙 기반 문장 조합입니다. 같은 사람에게는 항상 같은 결과가 나오고, 사람마다 문장이
-  달라집니다. 실제 AI 품질은 `OPENAI_API_KEY` 를 넣었을 때 확인할 수 있습니다.
+  달라집니다. 실제 AI 품질은 `GEMINI_API_KEY`(또는 `OPENAI_API_KEY`)를 넣었을 때 확인할 수 있습니다.
 
 ---
 

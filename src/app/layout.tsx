@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07060f",
+  themeColor: "#F9F8F3",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -24,8 +25,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
-      <body className="min-h-dvh antialiased">
+    <html lang="ko" style={{ colorScheme: "light" }}>
+      <body className="min-h-dvh bg-bg text-ink antialiased">
         <div className="mx-auto min-h-dvh w-full max-w-[480px]">{children}</div>
       </body>
     </html>
